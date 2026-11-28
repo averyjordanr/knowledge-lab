@@ -1046,6 +1046,9 @@ label.f > textarea.wrapin{border-bottom:1px solid var(--soft);font-size:inherit;
 .gslrow{display:grid;grid-template-columns:96px minmax(0,1fr);gap:10px;align-items:center;font-size:14.5px;max-width:560px}
 .gslrow input[type=range]{width:100%;min-height:34px;padding:0;border:0;accent-color:var(--teal, #2f6f6a)}
 .gslv{font-variant-numeric:tabular-nums}
+
+html.fson, html.fson body{background:var(--fsbg)!important}
+.inkbox.fs{box-shadow:0 0 0 400px var(--fsbg, var(--paper))}
 </style>
 
 <div class="app" id="app">
@@ -1072,7 +1075,7 @@ label.f > textarea.wrapin{border-bottom:1px solid var(--soft);font-size:inherit;
   function all(){ return new Promise(function(res, rej){ var out = {}, c = db.transaction(STORE).objectStore(STORE).openCursor(); c.onsuccess = function(){ var cur = c.result; if(cur){ out[cur.key] = cur.value; cur.continue(); } else res(out); }; c.onerror = function(){ rej(c.error); }; }); }
   // One transaction for a whole save: either every record lands or none does.
   window.__KL_WRITE = function(puts, dels){ return new Promise(function(res, rej){ if(!db) return rej(new Error('no database')); var tx = db.transaction(STORE, 'readwrite'), st = tx.objectStore(STORE); (puts || []).forEach(function(p){ st.put(p[1], p[0]); }); (dels || []).forEach(function(k){ st.delete(k); }); tx.oncomplete = function(){ res(); }; tx.onerror = tx.onabort = function(){ rej(tx.error); }; }); };
-  function start(){ var s = document.createElement('script'); s.src = 'app.js?v=22c70f5f57'; document.body.appendChild(s); }
+  function start(){ var s = document.createElement('script'); s.src = 'app.js?v=5c0c784b15'; document.body.appendChild(s); }
   open().then(all).then(function(r){ window.__KL_RECS = r || {}; window.__KL_STATE = (r && r.state) || null; }).catch(function(){ window.__KL_RECS = {}; window.__KL_STATE = null; }).then(function(){
     if(navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(function(){});
     start(); });
