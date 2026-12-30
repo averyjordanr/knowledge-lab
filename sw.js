@@ -1,5 +1,5 @@
 // Offline support: the app shell is cached on install; fonts are cached as they are first used.
-const V = 'kl-24bf124488', SHELL = ['./', 'index.html', 'app.js?v=24bf124488', 'manifest.webmanifest', 'knowledge-lab-icon-192.png', 'knowledge-lab-icon-180.png'];
+const V = 'kl-1d38d89299', SHELL = ['./', 'index.html', 'app.js?v=1d38d89299', 'manifest.webmanifest', 'knowledge-lab-icon-192.png', 'knowledge-lab-icon-180.png'];
 // The PDF reader is kept for offline use too. If one of these is missing, the app still installs.
 const LIB = ['kl-pdf.js', 'kl-pdf-worker.js', 'openjpeg.wasm', 'jbig2.wasm', 'qcms_bg.wasm'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(V).then(c => c.addAll(SHELL).then(() => Promise.all(LIB.map(x => c.add(x).catch(() => {}))))).then(() => self.skipWaiting())); });
