@@ -1143,7 +1143,7 @@ canvas.pdfpage{position:absolute;inset:0;width:100%;height:100%;display:block}
 .rprev svg{display:block;width:100%;height:100%}
 .rprev .legend,.rprev p{display:none}
 .rprev.rtxt{padding:9px 11px;font-size:12.5px;line-height:1.45;color:var(--ink);white-space:pre-wrap;overflow-wrap:anywhere}
-.rt{font-weight:500;font-size:14.5px;line-height:1.35;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.recgo .rt{font-weight:500;font-size:14.5px;line-height:1.35;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
 .recgo .small{font-size:12.5px;line-height:1.4;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .recstar{position:absolute;top:0;right:0;width:40px;height:40px;background:none;border:0;cursor:pointer;font-size:18px;color:#5d6570}
 .recstar[aria-pressed="true"]{color:#b07a00}
@@ -1316,6 +1316,75 @@ html.fson.refsplit,html.fson.refsplit body{background:var(--desk,var(--paper))!i
 
 .pwsel{position:absolute;top:calc(100% + 8px);right:14px;max-width:calc(100% - 28px);background:var(--paper);border:1px solid color-mix(in srgb,var(--ink) 25%,var(--line));border-radius:12px;padding:2px 14px;margin:0;gap:0 14px;font-size:14px;box-shadow:0 3px 12px rgba(0,0,0,.14);pointer-events:none}
 .pwsel button,.pwsel input,.pwsel label{pointer-events:auto}.pwsel:empty,.pwbar:has(.pwpop) .pwsel{display:none}
+/* ---------- Reading Lab: the chapter page ---------- */
+.nbbk{border:0;background:none;padding:0;color:var(--soft);font-size:13px;text-align:left;cursor:pointer;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:100%;align-self:flex-start;min-height:20px}
+.nbbk:hover{text-decoration:underline;text-underline-offset:3px}
+.nbchs{appearance:none;-webkit-appearance:none;border:0;background:none;color:var(--ink);font:inherit;font-weight:600;font-size:18px;line-height:1.3;padding:2px 20px 2px 0;min-height:30px;max-width:100%;width:fit-content;text-overflow:ellipsis;overflow:hidden;white-space:nowrap;cursor:pointer;background-image:linear-gradient(45deg,transparent 50%,var(--soft) 50%),linear-gradient(135deg,var(--soft) 50%,transparent 50%);background-size:6px 6px;background-position:right 7px center,right 1px center;background-repeat:no-repeat}
+.nbchs option{color:#111;background:#fff}
+.pt:disabled{opacity:.3;cursor:default}
+.ptT{font-weight:600;font-size:18px;font-family:Georgia,serif}
+.nbp .nbpaper{flex:1;gap:0}
+.nbp .nbsheet{flex:1;margin-top:0;position:relative;--cw:84px;--cuew:clamp(112px,22%,190px)}
+.nbp .nbsheet:not(.nbc)::before{content:"";position:absolute;top:-10px;bottom:0;left:calc(var(--cw) + 6px);width:1.5px;background:var(--margin);z-index:1;pointer-events:none}
+.nbp .nbrow{margin-left:0;grid-template-columns:var(--cw) 1fr;column-gap:20px}
+.cornell .nbp .nbrow{grid-template-columns:var(--cuew) 1fr;column-gap:0}
+.nbp .nbrow > .nbcue{padding-right:12px}
+.nbp .nbe > .nbnote{cursor:text}
+.nbp .nbe .inkshow svg,.nbp .nbe .nbblocks .graph svg{max-width:100%}
+.nbp .nbe .nbblocks .inkshow{margin-right:0}
+.nbwr{background:color-mix(in srgb,var(--acc) 7%,transparent)}
+.nbwr .blk-t.rt{border:0;border-radius:0;padding:0;margin:0;background:none;min-height:calc(2 * var(--nbl));font-size:17px;line-height:var(--nbl)}
+.nbwr .blk-t.rt:focus{outline:none;box-shadow:none}
+.nbwr[data-id] .blk-t.rt{min-height:var(--nbl)}
+.nbwr .blk{padding:0}
+.nbp .nbwr .blk.on:not(:only-of-type){box-shadow:none}
+.nbwr .inkbox .inkwrap,.nbwr .inkbox canvas.ink{border:0;border-radius:0}
+.nbwr:not([data-id]) .inkbox .inkwrap{border-bottom:0}
+.nbwr .nbend{gap:2px 18px;min-height:var(--nbl);align-items:center}
+.nbwr .nbend .btn.link.mini{min-height:30px;padding-block:3px}
+.nbwr input.nblocin[type=text]{border:0;padding:0;background:transparent;height:var(--nbl);min-height:0;line-height:var(--nbl);font-size:12.5px;color:var(--ink);text-align:right;border-radius:0}
+.cornell .nbwr input.nblocin[type=text]{text-align:left}
+.nblocin::placeholder{color:color-mix(in srgb,var(--soft) 60%,transparent)}
+.nbrest{flex:1;min-height:90px;background-image:repeating-linear-gradient(to bottom,transparent 0,transparent calc(var(--nbl) - 1px),var(--line) calc(var(--nbl) - 1px),var(--line) var(--nbl))}
+.nbrest p{margin:0;line-height:var(--nbl);font-size:14px}.nbrest[data-act]{cursor:text}
+.nbsheet.ro .nbdots,.nbsheet.ro .nbacts,.nbsheet.ro .chipx{display:none}.nbsheet.ro .nbe > .nbnote{cursor:auto}
+.nbstudy{max-width:900px;width:100%;margin-inline:auto;padding-block:4px 30px;gap:22px}
+.nbp .rcsheet{max-width:860px;width:100%;margin:10px auto 30px;border:0}
+.nbp .rcsheet::before{display:none}
+.nbchoice{display:grid;grid-template-columns:max-content 1fr;gap:10px 18px;align-items:center}.nbchoice p{margin:0}
+.nbp .pwpanel .opts{gap:0 18px}
+#markbar .mkc{padding-inline:12px;border-left:1px solid var(--line)}
+@media (max-width:560px){.nbp .nbsheet{--cw:46px;--cuew:92px}.nbp .nbrow{column-gap:14px}.nbp .nbrow > .nbcue{padding-right:6px}.nbp .nbloc,.nbwr input.nblocin[type=text]{font-size:11.5px}.nbchoice{grid-template-columns:1fr;gap:4px}.nbchoice p{margin-bottom:8px}.nbchs{font-size:16px}.nbp .pwtabs{padding:0 2px}.nbp .ptab2{padding-inline:9px;font-size:13.5px}}
+/* concept page */
+.cpage{gap:14px;max-width:860px}
+.cpage .cname{font-size:24px}
+.cpage #cf_mine{min-height:92px;font-size:17px;line-height:1.6}
+.cconn .chip button{padding-right:12px}
+.cevs{display:flex;flex-direction:column}
+.cev{display:flex;align-items:flex-start;gap:6px;border-bottom:1px solid var(--line)}
+.cevgo{flex:1;min-width:0;border:0;background:none;color:var(--ink);text-align:left;padding:9px 0;cursor:pointer;display:flex;flex-direction:column;gap:2px;font:inherit;line-height:1.5}
+.cev.cevgo{border-bottom:1px solid var(--line)}
+.cevgo .t{overflow-wrap:anywhere}.cevgo:hover .t{text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
+.cev .pt{color:var(--soft);font-size:20px;flex:none}
+.caddrow{gap:0 26px;align-items:flex-start}.caddrow > details[open]{flex-basis:100%}
+.cpage .pfold > summary{font-weight:500}
+.cmoreh{font-size:15px;font-weight:600;margin:14px 0 0;color:var(--ink)}
+.cfolds{display:flex;flex-direction:column;border-top:1px solid var(--line)}
+.cfold{border-bottom:1px solid var(--line)}.cfold > summary{padding:11px 0;min-height:46px;font-size:15.5px}.cfold > summary .small{margin-left:8px;font-weight:400}.cfold[open]{padding-bottom:14px}
+
+.nbwr:not([data-id]){background:none}
+.nbwr [data-ph]:empty::before{color:var(--soft)!important;opacity:.85}
+.nbp .nbrows .nbblocks .inkshow,.nbp .nbrows .eq{background:none}
+.nbwr .inkbox,.nbwr .inkbox .inkwrap{background:none}
+.nbwr textarea.nblocin{border:0;padding:0;margin:0;background:transparent;resize:none;overflow:hidden;font:inherit;font-size:12.5px;line-height:var(--nbl);height:var(--nbl);min-height:var(--nbl);color:var(--ink);text-align:right;border-radius:0;width:100%;display:block}
+.cornell .nbwr textarea.nblocin{text-align:left}
+.cpage #cf_mine{font-size:inherit;line-height:inherit;min-height:0}.cpage textarea[data-cf]{overflow:hidden;resize:none}
+@media (max-width:560px){.nbwr textarea.nblocin{font-size:11.5px}.nbp .ptab2{padding-inline:7px;font-size:13px}.nbp .pwl .pdot:not([aria-pressed="true"]){display:none}.nbp .pwl .psep{margin-inline:1px}}
+.nbp .nbe .inkshow svg,.nbp .nbe .inkshow{border:0;border-radius:0}
+.nbp .nbe .nbblocks .graph svg{max-width:560px}
+@media (max-width:460px){#markbar{gap:2px;padding:6px;max-width:calc(100vw - 16px);flex-wrap:wrap;justify-content:center}#markbar .mkb{width:27px;height:27px}#markbar .mkt{padding:0 6px;font-size:14px}#markbar .mkc{padding-inline:8px}}
+
+.cpage textarea[data-cf]{background-image:none;line-height:1.6;border-bottom:1px solid var(--line)}
 
 .gfxs{display:flex;flex-direction:column;gap:6px;width:100%}
 .gfx{display:grid;grid-template-columns:12px auto minmax(0,1fr) minmax(0,150px) auto;gap:8px;align-items:center}
@@ -1360,7 +1429,7 @@ textarea.wrapup.redin{color:var(--red)!important;font-family:var(--hand);font-si
   function all(){ return new Promise(function(res, rej){ var out = {}, c = db.transaction(STORE).objectStore(STORE).openCursor(); c.onsuccess = function(){ var cur = c.result; if(cur){ out[cur.key] = cur.value; cur.continue(); } else res(out); }; c.onerror = function(){ rej(c.error); }; }); }
   // One transaction for a whole save: either every record lands or none does.
   window.__KL_WRITE = function(puts, dels){ return new Promise(function(res, rej){ if(!db) return rej(new Error('no database')); var tx = db.transaction(STORE, 'readwrite'), st = tx.objectStore(STORE); (puts || []).forEach(function(p){ st.put(p[1], p[0]); }); (dels || []).forEach(function(k){ st.delete(k); }); tx.oncomplete = function(){ res(); }; tx.onerror = tx.onabort = function(){ rej(tx.error); }; }); };
-  function start(){ var s = document.createElement('script'); s.src = 'app.js?v=1d38d89299'; document.body.appendChild(s); }
+  function start(){ var s = document.createElement('script'); s.src = 'app.js?v=fe174ae542'; document.body.appendChild(s); }
   open().then(all).then(function(r){ window.__KL_RECS = r || {}; window.__KL_STATE = (r && r.state) || null; }).catch(function(){ window.__KL_RECS = {}; window.__KL_STATE = null; }).then(function(){
     if(navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(function(){});
     start(); });
